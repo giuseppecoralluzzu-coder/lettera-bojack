@@ -65,11 +65,16 @@ button{appearance:none;-webkit-appearance:none;border:0;background:none;color:in
 .insegna{position:absolute;left:0;right:0;top:0;padding:calc(82*var(--u)) calc(16*var(--u)) 0;text-align:center;transform:translateY(-130%)}
 .insegna>div{transform-origin:50% -60px;animation:pendolo 4.6s ease-in-out infinite alternate;position:relative}
 .insegna .filo{bottom:70%;height:60vh}.insegna .filo:first-child{left:12%}.insegna .filo:nth-child(2){right:12%}
-.avviso{padding:calc(76*var(--u)) 0 0}
+.avviso{padding:max(calc(76*var(--u)),calc(25*var(--u) + 49px)) 0 0}
 .avviso section{position:relative;display:flex;align-items:center;gap:calc(9*var(--u));text-align:left;padding:calc(5*var(--u)) calc(8*var(--u)) calc(6*var(--u));background-color:#f6e8cb;color:var(--ink);text-shadow:none;border-radius:11px 15px 9px 16px/14px 9px 16px 10px}
 .avviso svg{flex:none;width:calc(64*var(--u));height:calc(64*var(--u));overflow:visible;filter:drop-shadow(1px 3px 2px #3f2a1d66)}
 .avviso h2{font-size:calc(26*var(--u));line-height:1;font-weight:900;color:var(--rosso);margin-bottom:calc(4*var(--u))}
 .avviso h2+span{display:block;font:400 max(15px,calc(18.5*var(--u)))/1.05 Penna,cursive}
+#cDomanda section{gap:calc(10*var(--u));padding:calc(11*var(--u)) calc(12*var(--u)) calc(13*var(--u))}
+#cDomanda h2{flex:1.5;font-size:calc(37*var(--u));margin:0;white-space:nowrap}
+#cDomanda button{pointer-events:auto;position:relative;flex:1;min-height:max(46px,calc(50*var(--u)));font:900 max(22px,calc(28*var(--u)))/1 Ritaglio,Impact,sans-serif;text-shadow:1px 2px 0 #0004}
+#bSi{background-color:#3f8a5f;border-radius:12px 9px 14px 8px/9px 14px 8px 12px;transform:rotate(-2deg);z-index:1}#bNo{background-color:#6d7a84;border-radius:9px 13px 8px 12px/12px 8px 13px 9px;transform:rotate(2deg);z-index:2;touch-action:none}
+#bSi.solo{animation:invita 1.1s ease-in-out infinite}
 #cArrivo a{display:block;position:relative;pointer-events:auto;text-decoration:none;background-color:#c5402f;text-shadow:none;border-radius:11px 15px 9px 16px/14px 9px 16px 10px;animation:invita 1.8s ease-in-out infinite}
 #cArrivo section{color:#fffaf0;background:none}#cArrivo h2{color:#ffd674}
 @keyframes invita{0%,60%,100%{transform:none}75%{transform:scale(1.035) rotate(-.8deg)}88%{transform:scale(1.02) rotate(.8deg)}}
@@ -124,10 +129,15 @@ button{appearance:none;-webkit-appearance:none;border:0;background:none;color:in
     <div><h2>Il cavallo marrone!</h2><span>Dobbiamo prenderlo per forza, per farlo chiamare Bojack!</span></div>
   </section></div></div>
 
+  <!-- ✏️ LA DOMANDA: il "No" scappa quando si prova a toccarlo -->
+  <div class="insegna avviso" id="cDomanda"><div><span class="filo"></span><span class="filo"></span><section class="cartone">
+    <h2>Ci sarai?</h2><button class="cartone" id="bSi" type="button">Sì!</button><button class="cartone" id="bNo" type="button">No</button>
+  </section></div></div>
+
   <!-- ✏️ CARTELLO FINALE: porta al sito del maneggio -->
   <div class="insegna avviso" id="cArrivo"><div><span class="filo"></span><span class="filo"></span><a class="cartone" href="https://ilpiccoloranch.it/" target="_blank" rel="noopener"><section>
     <svg class="muovi" viewBox="-36 -36 72 72" aria-hidden="true"><path d="M-16,-26C-27,8-13,26 0,26C13,26 27,8 16,-26" fill="none" stroke="#fffaf0" stroke-width="20" stroke-linecap="round"/><path d="M-16,-26C-27,8-13,26 0,26C13,26 27,8 16,-26" fill="none" stroke="#8d99a3" stroke-width="13" stroke-linecap="round"/><path d="M-18,-20C-25,8-13,24 0,24C13,24 25,8 18,-20" fill="none" stroke="#3f4a54" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/></svg>
-    <div><h2>Siamo arrivati!</h2><span>Tocca qui per visitare il sito del Piccolo Ranch</span></div>
+    <div><h2>Evviva, si va!</h2><span>Tocca qui per visitare il sito del Piccolo Ranch</span></div>
   </section></a></div></div>
 </div>
 <a id="sito" href="https://ilpiccoloranch.it/" target="_blank" rel="noopener" aria-label="Apri il sito del Piccolo Ranch" hidden></a>
@@ -646,7 +656,7 @@ function componiArco() { // dispone le lettere dell'insegna ad arco
   [...t].forEach((l, i) => { const an = (x + larg[i] / 2) / (R - 14 * u); x += larg[i]; if (l === ' ') return; const b = document.createElement('b'), k = document.createElement('i'); k.textContent = l; b.append(k); b.style.fontSize = c.font.split('px')[0] + 'px'; b.style.transform = `translate(-50%,0) rotate(${an}rad) translateY(${-R + 34 * u}px)`; a.append(b); });
 }
 function inizio() {
-  turno++; mosse.splice(0).forEach(a => a.cancel()); festa = []; sbuffi = []; bufera = false; arrivo = { on: false, u: 0, x: 0 }; $('sito').hidden = true; fermaCanzoni(); musica(false); $('atto1').hidden = false; $('rivedi').hidden = true; $('apri').hidden = false; $('dondolo').classList.remove('fermo'); $('lembo').style.zIndex = ''; $('annuncio').textContent = '';
+  turno++; mosse.splice(0).forEach(a => a.cancel()); festa = []; sbuffi = []; bufera = false; arrivo = { on: false, u: 0, x: 0 }; $('sito').hidden = true; $('bNo').style.display = $('bNo').style.pointerEvents = ''; $('bSi').className = 'cartone'; fermaCanzoni(); musica(false); $('atto1').hidden = false; $('rivedi').hidden = true; $('apri').hidden = false; $('dondolo').classList.remove('fermo'); $('lembo').style.zIndex = ''; $('annuncio').textContent = '';
   BO = nuovoCavallo('B', 'A', CONFIG.alessandra, 1); NE = nuovoCavallo('N', 'G', CONFIG.giuseppe, .8); if (pronto) monta();
   for (const i of ['sole', 'cavallo', 'terminio', 'turismo', 'frase']) $(i).style.visibility = 'hidden'; for (const b of $('arco').children) b.style.visibility = 'hidden'; $('logo').style.visibility = 'hidden';
   muovi($('dondolo'), [{ translate: '0 -110vh' }, { translate: '0 14px', offset: .6 }, { translate: '0 -6px', offset: .82 }, { translate: '0 0' }], 1300);
@@ -695,9 +705,22 @@ async function apri() {
   }
   if (!ok()) return; arrivo.on = true; arrivo.x = W; suona('nitrito', 1); // ecco il ranch!
   while (arrivo.u < .97) { await aspetta(.1); if (!ok()) return; }
-  $('annuncio').textContent = $('cArrivo').innerText; $('sito').hidden = false; coriandoli(W / 2, H * .35, 90); suona('nitrito', .8); if (ac && !muto) [55, 59, 62, 67, 71, 74, 79].forEach((n, i) => SUONI.corda(ac, uscita, ac.currentTime + .03 + i * .045, n, .3));
+  suona('nitrito', .8); $('annuncio').textContent = 'Siamo arrivati. Ci sarai?';
+  const risposta = new Promise(si => { $('bSi').onclick = si; }); await cala($('cDomanda')); await risposta; if (!ok()) return;
+  // ha detto sì: festa!
+  $('bSi').onclick = null; try { navigator.vibrate && navigator.vibrate([30, 60, 30, 60, 80]); } catch (e) {}
+  suona('tac', 1.2); suona('sonagli', 3); coriandoli(W / 2, H * .3, 110); salta(BO); setTimeout(() => ok() && (salta(NE), coriandoli(W * .2, H * .45, 70)), 260); setTimeout(() => ok() && (coriandoli(W * .8, H * .45, 70), salta(BO)), 900);
+  await tira($('cDomanda')); if (!ok()) return; $('annuncio').textContent = $('cArrivo').innerText; $('sito').hidden = false; if (ac && !muto) [55, 59, 62, 67, 71, 74, 79].forEach((n, i) => SUONI.corda(ac, uscita, ac.currentTime + .03 + i * .045, n, .3));
   await cala($('cArrivo')); await aspetta(1.5); if (ok()) $('rivedi').hidden = false;
 }
+async function scappa(e) { // il No fa due balzi e se la svigna fuori dallo schermo
+  e.preventDefault(); const b = $('bNo'), io = turno; if (b.style.pointerEvents === 'none') return; b.style.pointerEvents = 'none'; const u = S;
+  suona('tac', 1.5); setTimeout(() => suona('tac', 1.8), 190); setTimeout(() => suona('vento', .6, 1), 400);
+  await muovi(b, [{ transform: 'rotate(2deg)' }, { transform: `translate(${-26 * u}px,${-34 * u}px) rotate(-22deg)`, offset: .16 }, { transform: `translate(${-46 * u}px,${62 * u}px) rotate(14deg)`, offset: .34 }, { transform: `translate(${-10 * u}px,${26 * u}px) rotate(-16deg)`, offset: .48 }, { transform: `translate(${8 * u}px,${78 * u}px) rotate(-10deg)`, offset: .62 }, { transform: `translate(${W * .5 + 190 * u}px,${150 * u}px) rotate(200deg)` }], 1250, 'ease-in-out');
+  if (io !== turno) return; b.style.display = 'none'; $('bSi').classList.add('solo'); suona('tac', 1);
+}
+for (const t of ['pointerdown', 'click']) $('bNo').addEventListener(t, scappa);
+$('bNo').addEventListener('pointerenter', e => e.pointerType === 'mouse' && scappa(e));
 $('apri').onclick = apri; $('rivedi').onclick = () => { accendiAudio(); suona('carta', .8); inizio(); };
 $('atto1').addEventListener('pointerdown', () => { if ($('frase').style.visibility !== 'hidden' && salta1) salta1(); }); // un tocco sul logo passa oltre
 $('suono').onclick = () => { muto = !muto; $('suono').setAttribute('aria-pressed', muto); $('suono').setAttribute('aria-label', muto ? 'Riattiva i suoni' : 'Silenzia i suoni'); casse.forEach(a => a.muted = muto); if (ac) uscita.gain.setTargetAtTime(muto ? 0 : .9, ac.currentTime, .02); };
