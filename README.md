@@ -1,6 +1,6 @@
 # La lettera di Bojack
 
-- `index.html`: tutta la pagina. I testi da cambiare sono segnati con ✏️; nomi dei cavalli, foto, durata del logo e quantità di neve sono in `CONFIG`.
+- `index.html`: tutta la pagina. I testi da cambiare sono segnati con ✏️; nomi dei cavalli, foto, canzoni, durate e quantità di neve sono in `CONFIG`. Le canzoni sono anteprime ufficiali caricate da Deezer: nel repository non ci sono file audio.
 - `assets/faccia1.png`: Giuseppe (cavallo nero). `assets/faccia2.png`: Alessandra (Bojack).
 - `generate_qr.py`: crea il QR code dall'indirizzo finale.
 
